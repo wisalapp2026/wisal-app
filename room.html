@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>غرفة وصال</title>
+<style>
+body{background:#0b0b14;color:white;font-family:sans-serif;text-align:center;padding:30px 16px;margin:0}
+h1{color:#a78bfa;font-size:34px}
+.seats{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:35px 0}
+.seat{width:78px}
+.circle{width:72px;height:72px;border-radius:50%;background:#1e1b2e;border:2px solid #7c3aed;display:flex;align-items:center;justify-content:center;font-size:30px;margin:auto}
+.name{margin-top:8px;font-size:14px;color:#ccc}
+button{background:#7c3aed;color:white;border:none;padding:16px 34px;font-size:19px;border-radius:40px;margin:6px}
+#mic{background:#222}
+a{color:#a78bfa;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>غرفة السهرة 🌙</h1>
+<p id="status">أهلاً فيك بوصال</p>
+<div class="seats">
+<div class="seat"><div class="circle">👑</div><div class="name">صاحبة الغرفة</div></div>
+<div class="seat"><div class="circle">🎤</div><div class="name">مقعد فاضي</div></div>
+<div class="seat"><div class="circle">🎤</div><div class="name">مقعد فاضي</div></div>
+<div class="seat"><div class="circle">🎤</div><div class="name">مقعد فاضي</div></div>
+<div class="seat"><div class="circle">🎤</div><div class="name">مقعد فاضي</div></div>
+<div class="seat"><div class="circle">🎤</div><div class="name">مقعد فاضي</div></div>
+</div>
+<button id="mic" onclick="toggleMic()">🎤 شغّل المايك</button>
+<br><br>
+<a href="index.html">← رجوع للرئيسية</a>
+<script>
+let stream=null;
+async function toggleMic(){
+ const btn=document.getElementById('mic');
+ const st=document.getElementById('status');
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;btn.textContent='🎤 شغّل المايك';st.textContent='المايك مسكّر';return;}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true});btn.textContent='🔇 سكّر المايك';st.textContent='المايك شغال، صوتك واصل ✅';}
+ catch(e){st.textContent='ما قدرنا نشغّل المايك، اسمحي من المتصفح';}
+}
+</script>
+</body>
+</html>
